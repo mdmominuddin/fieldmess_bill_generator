@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Monthly Bill Summary{% endblock %}
+{% block content %}
+  <div class="container">
+    <h2>📄 Generate Monthly Bill</h2>
+    <form method="post" action="{% url 'bill-print' %}" style="margin-top: 1rem;">
+      {% csrf_token %}
+
+      <div style="margin-bottom: 1rem;">
+        <label for="member_id"><strong>Select Member:</strong></label><br>
+        <select name="member_id" required style="width: 100%; padding: 0.5rem;">
+          {% for member in members %}
+            <option value="{{ member.id }}">{{ member.rank }} {{ member.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <label for="month"><strong>Select Month:</strong></label><br>
+        <input type="month" name="month" required style="width: 100%; padding: 0.5rem;">
+      </div>
+
+      <button type="submit" class="btn">🖨️ Generate Printable Bill</button>
+    </form>
+  </div>
+{% endblock %}

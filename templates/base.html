@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}MessBillFlex{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{% static 'css/index.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+  {% if user.is_authenticated %}
+  {% include 'components/navbar.html' %}
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+  <div class="footer-container">
+    <p class="footer-title">&copy; {{ year }} <strong>MessBillFlex</strong> | প্রশাসনিক পোর্টাল</p>
+    <p class="footer-dev">
+      Developed by <strong>SWO Md Momin Uddin Milon</strong><br>
+      <a href="mailto:mmomin.9108@gmail.com" class="footer-link">mmomin.9108@gmail.com</a>
+    </p>
+  </div>
+</footer>
+
+
+  {% block extra_js %}{% endblock %}
+</body>
+
+</html>

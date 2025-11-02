@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load tz %}
+{% block title %}Printable Monthly Bill{% endblock %}
+{% block content %}
+<div class="print-area">
+    <div style="text-align:center; margin-bottom: 1rem;">
+        <h2>MDC Bogura</h2>
+        <h3>Officers Field Mess</h3>
+        <h4>Monthly Mess Bill</h4>
+        <p><em>As on {{ now|localtime|date:"d F Y" }}</em></p>
+    </div>
+
+    <p><strong>Month:</strong> <span id="formatted-month"></span></p>
+    <p><strong>Member:</strong> {{ selected_member.rank }} {{ selected_member.name }}</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Serial</th>
+                <th>Date</th>
+                <th>Particulars</th>
+                <th>Amount (Tk)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in breakdown %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ row.date|date:"d M Y" }}</td>
+                <td>{{ row.item }}</td>
+                <td>{{ row.cost }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="3"><strong>Previous Due</strong></td>
+                <td>{{ previous_due }}</td>
+            </tr>
+            <tr>
+                <td colspan="3"><strong>Total Payable</strong></td>
+                <td><strong>{{ grand_total }} Tk</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="signature">
+        <p><strong>Signature:</strong></p>
+        <p>Mess Staff: .............................................</p>
+        <p>Mess Officer: ...........................................</p>
+    </div>
+
+    <br>
+    <button onclick="window.print()" class="btn">🖨️ Print Bill</button>
+</div>
+
+<script>
+    const rawMonth = "{{ month }}";
+    const [year, month] = rawMonth.split("-");
+    const date = new Date(year, month - 1);
+    const formatted = date.toLocaleString('en-US', { month: 'short', year: 'numeric' });
+    document.getElementById("formatted-month").textContent = formatted;
+</script>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<style>
+  .dashboard-container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+  }
+  .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+  }
+  .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      color: #1abc9c;
+  }
+  .card-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #2c3e50;
+  }
+  .card-value {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #34495e;
+  }
+  h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #2c3e50;
+  }
+</style>
+
+<h1>🛡️ MessBillFlex Admin Dashboard</h1>
+
+<div class="dashboard-container">
+    <div class="card">
+        <div class="card-icon">👥</div>
+        <div class="card-title">Total Members</div>
+        <div class="card-value">{{ total_members }}</div>
+    </div>
+    <div class="card">
+        <div class="card-icon">✅</div>
+        <div class="card-title">Active Members</div>
+        <div class="card-value">{{ active_members }}</div>
+    </div>
+    <div class="card">
+        <div class="card-icon">🏖️</div>
+        <div class="card-title">Currently on Leave</div>
+        <div class="card-value">{{ on_leave }}</div>
+    </div>
+    <div class="card">
+        <div class="card-icon">🍽️</div>
+        <div class="card-title">Total Meal Logs</div>
+        <div class="card-value">{{ total_meals }}</div>
+    </div>
+    <div class="card">
+        <div class="card-icon">🥗</div>
+        <div class="card-title">Food Items</div>
+        <div class="card-value">{{ total_food_items }}</div>
+    </div>
+    <div class="card">
+        <div class="card-icon">💹</div>
+        <div class="card-title">Custom Rates</div>
+        <div class="card-value">{{ total_custom_rates }}</div>
+    </div>
+    <div class="card">
+        <div class="card-icon">💰</div>
+        <div class="card-title">Total Extras (৳)</div>
+        <div class="card-value">{{ total_extras|floatformat:2 }}</div>
+    </div>
+</div>
+
+{% endblock %}

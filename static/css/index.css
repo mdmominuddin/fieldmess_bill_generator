@@ -1,0 +1,259 @@
+/* index.css - MessBillFlex Master Stylesheet */
+
+/* Reset & Base */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Noto Sans Bengali', sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+  line-height: 1.6;
+  display: block;
+}
+
+/* Container (used in dashboard/admin views) */
+.container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 1rem;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  background-color: #2c3e50;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+  background-color: #34495e;
+}
+
+.navbar a:hover {
+  background-color: #1abc9c;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+th {
+  background-color: #ecf0f1;
+}
+
+/* Buttons */
+button,
+.btn {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover,
+.btn:hover {
+  background-color: #2980b9;
+}
+
+/* Footer */
+footer {
+  width: 100%;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #777;
+  margin-top: 2rem;
+  border-top: 1px solid #ddd;
+  clear: both;
+}
+
+/* Print Styles */
+@media print {
+
+  header,
+  nav,
+  .btn,
+  footer {
+    display: none !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 1.5cm;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.4;
+    background-color: white;
+    color: black;
+  }
+
+  .print-area {
+    width: 90%;
+    margin: auto;
+  }
+
+  table {
+    width: 100%;
+    max-width: 700px;
+    margin: auto;
+    font-size: 10pt;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 4px 6px;
+    border: 1px solid #333;
+  }
+
+  h2,
+  h3,
+  h4 {
+    margin: 0.5rem 0;
+    text-align: center;
+    font-size: 14pt;
+  }
+
+  .signature {
+    margin-top: 2rem;
+    font-size: 10pt;
+  }
+}
+
+.navbar {
+  width: 100%;
+  background-color: #2c3e50;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: .5rem;
+}
+
+.nav-container {
+  max-width: 960px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-brand {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ecf0f1;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+  background-color: #34495e;
+}
+
+.nav-links a:hover {
+  background-color: #1abc9c;
+}
+
+@media (max-width: 600px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .nav-links a {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Footer */
+.footer {
+  width: 100%;
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  margin-top: 2rem;
+  border-top: 3px solid #1abc9c;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.footer-container {
+  max-width: 960px;
+  margin: auto;
+}
+
+.footer-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.footer-dev {
+  font-size: 0.9rem;
+  color: #bdc3c7;
+  line-height: 1.4;
+}
+
+.footer-link {
+  color: #1abc9c;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #16a085;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    font-size: 0.85rem;
+    padding: 1rem;
+  }
+}
